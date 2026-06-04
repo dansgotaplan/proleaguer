@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import leaguesRoutes from "./routes/leaguesRoutes.js"
+import teamsRoutes from "./routes/teamsRoutes.js"
 import {connectDB} from "./config/db.js";
 
 dotenv.config();
@@ -14,6 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/leagues", leaguesRoutes);
+app.use("/teams", teamsRoutes);
 
 connectDB().then(() => {
     app.listen(PORT, () => {
